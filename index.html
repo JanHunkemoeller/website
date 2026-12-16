@@ -27,13 +27,17 @@
             </div>
             
             <div class="nav-item nav-contact">
-                <a href="mailto:jan@hunkemoeller.name" lang="en">contact</a>
+                <button type="button" id="nav-contact" aria-expanded="false" aria-controls="contact-info" lang="en">contact</button>
             </div>
         </nav>
 
         <div id="quick-info" class="quick-info-box">
             <p>(born 1996) is a multidisciplinary artist.</p>
             <p>He studied at Kunstakademie Düsseldorf under John Morgan and Ed Atkins, and graduated as Meisterschüler of Ed Atkins.</p>
+        </div>
+
+        <div id="contact-info" class="contact-info-box">
+            <p><a href="mailto:jan@hunkemoeller.name">jan@hunkemoeller.name</a></p>
         </div>
 
         <main class="work-index">
@@ -84,28 +88,54 @@
 
         const toggle = document.getElementById('nav-title');
         const info = document.getElementById('quick-info');
+        const contactToggle = document.getElementById('nav-contact');
+        const contactInfo = document.getElementById('contact-info');
+
+        const setBioOpen = (open) => {
+            if (!toggle || !info) return;
+            info.classList.toggle('is-visible', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        };
+
+        const setContactOpen = (open) => {
+            if (!contactToggle || !contactInfo) return;
+            contactInfo.classList.toggle('is-visible', open);
+            contactToggle.setAttribute('aria-expanded', String(open));
+        };
 
         if (toggle && info) {
-            const setOpen = (open) => {
-                info.classList.toggle('is-visible', open);
-                toggle.setAttribute('aria-expanded', String(open));
-            };
-
             toggle.addEventListener('click', (e) => {
                 e.stopPropagation();
-                setOpen(!info.classList.contains('is-visible'));
-            });
-
-            document.addEventListener('click', (e) => {
-                if (info.classList.contains('is-visible') && !info.contains(e.target) && e.target !== toggle) {
-                    setOpen(false);
-                }
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') setOpen(false);
+                const next = !info.classList.contains('is-visible');
+                setContactOpen(false);
+                setBioOpen(next);
             });
         }
+
+        if (contactToggle && contactInfo) {
+            contactToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const next = !contactInfo.classList.contains('is-visible');
+                setBioOpen(false);
+                setContactOpen(next);
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (info && info.classList.contains('is-visible') && !info.contains(e.target) && e.target !== toggle) {
+                setBioOpen(false);
+            }
+            if (contactInfo && contactInfo.classList.contains('is-visible') && !contactInfo.contains(e.target) && e.target !== contactToggle) {
+                setContactOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setBioOpen(false);
+                setContactOpen(false);
+            }
+        });
     </script>
 
 </body>
