@@ -1,111 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light">
     <meta name="robots" content="index, follow">
-    <title>Jan Hunkemöller – Artist</title>
-    <meta name="description" content="Jan Hunkemöller (born 1996) is a multidisciplinary artist. He graduated from Kunstakademie Düsseldorf as Meisterschüler of Ed Atkins.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Jan Hunkemöller">
-    <meta property="og:description" content="Multidisciplinary artist.">
+    <meta name="description" content="Jan Hunkemöller – Contemporary artist working across time-based media, sound installation, artist's books, and material-chemical transformation.">
+    <title>Jan Hunkemöller</title>
 
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
     <link rel="preload" href="/fonts/sorts-mill-goudy-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-
-    <noscript><style>.synced-loop { opacity: 1; }</style></noscript>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body class="index-page">
 
     <div class="page-container">
+        <h1 class="visually-hidden">Jan Hunkemöller</h1>
+
+        <!-- Navigation -->
         <nav>
             <div class="nav-item">
-                <button type="button" id="nav-title" aria-expanded="false" aria-controls="quick-info">Jan Hunkemöller</button>
+                <button type="button" id="bio-toggle" aria-expanded="false" aria-controls="quick-info-box">Jan Hunkemöller</button>
             </div>
-            
             <div class="nav-item nav-contact">
-                <a href="mailto:jan@hunkemoeller.name" lang="en">contact</a>
+                <button type="button" id="contact-toggle" aria-expanded="false" aria-controls="contact-info-box" lang="en">contact</button>
             </div>
         </nav>
 
-        <div id="quick-info" class="quick-info-box">
-            <p>(born 1996) is a multidisciplinary artist.</p>
-            <p>He studied at Kunstakademie Düsseldorf under John Morgan and Ed Atkins, and graduated as Meisterschüler of Ed Atkins.</p>
+        <!-- Kurzinfo-Overlay (Bio) -->
+        <aside id="quick-info-box" class="quick-info-box" aria-hidden="true">
+            <p lang="en">
+                Jan Hunkemöller (b. 1996) works at the intersection of time-based media, sound installation, book design, and material-chemical transformation. His conceptual practice translates metaphysical threshold states, historical archives, and notions of fragility into precise media arrangements positioned between computational autonomy and human vulnerability.
+            </p>
+        </aside>
+
+        <!-- Kontakt-Overlay -->
+        <aside id="contact-info-box" class="contact-info-box" aria-hidden="true">
+            <a href="mailto:mail@hunkemoeller.name">mail@hunkemoeller.name</a>
+        </aside>
+
+        <!-- Impressum unten rechts -->
+        <div class="nav-bottom-right">
+            <a href="/impressum.html">Impressum</a>
         </div>
 
+        <!-- Hintergrund-Video -->
         <main class="work-index">
-            <h1 class="visually-hidden">Jan Hunkemöller</h1>
-
             <div class="work-item slide-item">
                 <div class="media-scroll-wrapper">
-                    <video id="sync-video" class="synced-loop" autoplay loop muted playsinline preload="metadata"
-                           aria-label="Attend, 2026, video loop">
-                        <source src="images/attend.mp4" type="video/mp4">
+                    <video class="synced-loop" autoplay loop muted playsinline preload="auto">
+                        <source src="/images/attend_loop.mp4" type="video/mp4">
                     </video>
                 </div>
             </div>
         </main>
-
-        <div class="nav-bottom-right">
-            <div class="nav-item">
-                <a href="impressum.html" lang="de">impressum</a>
-            </div>
-        </div>
     </div>
 
     <script>
-        const video = document.getElementById('sync-video');
+        (function () {
+            const bioToggle = document.getElementById('bio-toggle');
+            const bioBox = document.getElementById('quick-info-box');
+            const contactToggle = document.getElementById('contact-toggle');
+            const contactBox = document.getElementById('contact-info-box');
+            const video = document.querySelector('.synced-loop');
 
-        if (video) {
-            const sync = () => {
-                const d = video.duration;
-                if (!Number.isFinite(d) || d <= 0) return;
-                const target = (Date.now() / 1000) % d;
-                if (Math.abs(video.currentTime - target) > 0.3) video.currentTime = target;
-            };
-            const reveal = () => video.classList.add('is-ready');
+            if (video) {
+                const showVideo = () => video.classList.add('is-ready');
+                if (video.readyState >= 2) {
+                    showVideo();
+                } else {
+                    video.addEventListener('loadeddata', showVideo, { once: true });
+                    video.addEventListener('playing', showVideo, { once: true });
+                }
+            }
 
-            if (video.readyState >= 1) sync();
-            else video.addEventListener('loadedmetadata', sync, { once: true });
+            function setOverlayState(toggle, box, isOpen) {
+                if (!toggle || !box) return;
+                box.classList.toggle('is-visible', isOpen);
+                toggle.setAttribute('aria-expanded', String(isOpen));
+                box.setAttribute('aria-hidden', String(!isOpen));
+            }
 
-            video.addEventListener('playing', sync, { once: true });
+            if (bioToggle && bioBox) {
+                bioToggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const willOpen = !bioBox.classList.contains('is-visible');
+                    setOverlayState(contactToggle, contactBox, false);
+                    setOverlayState(bioToggle, bioBox, willOpen);
+                });
+            }
 
-            const start = () => {
-                sync();
-                const p = video.play();
-                (p ? p.catch(() => {}) : Promise.resolve()).finally(reveal);
-            };
-            if (video.readyState >= 3) start();
-            else video.addEventListener('canplay', start, { once: true });
-        }
+            if (contactToggle && contactBox) {
+                contactToggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const willOpen = !contactBox.classList.contains('is-visible');
+                    setOverlayState(bioToggle, bioBox, false);
+                    setOverlayState(contactToggle, contactBox, willOpen);
+                });
+            }
 
-        const toggle = document.getElementById('nav-title');
-        const info = document.getElementById('quick-info');
-
-        if (toggle && info) {
-            const setOpen = (open) => {
-                info.classList.toggle('is-visible', open);
-                toggle.setAttribute('aria-expanded', String(open));
-            };
-
-            toggle.addEventListener('click', (e) => {
-                e.stopPropagation();
-                setOpen(!info.classList.contains('is-visible'));
-            });
-
-            document.addEventListener('click', (e) => {
-                if (info.classList.contains('is-visible') && !info.contains(e.target) && e.target !== toggle) {
-                    setOpen(false);
+            document.addEventListener('click', function (e) {
+                if (bioBox && !bioBox.contains(e.target) && e.target !== bioToggle) {
+                    setOverlayState(bioToggle, bioBox, false);
+                }
+                if (contactBox && !contactBox.contains(e.target) && e.target !== contactToggle) {
+                    setOverlayState(contactToggle, contactBox, false);
                 }
             });
 
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') setOpen(false);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    setOverlayState(bioToggle, bioBox, false);
+                    setOverlayState(contactToggle, contactBox, false);
+                }
             });
-        }
+        })();
     </script>
 
 </body>
