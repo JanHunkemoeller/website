@@ -92,7 +92,8 @@ nav {
     .nav-item a:hover,
     .nav-item button:hover,
     .nav-bottom-right a:hover,
-    .legal-section a:hover {
+    .legal-section a:hover,
+    .contact-info-box a:hover {
         color: var(--mennige) !important;
     }
 }
@@ -100,7 +101,8 @@ nav {
 .nav-item a:focus-visible,
 .nav-item button:focus-visible,
 .nav-bottom-right a:focus-visible,
-.legal-section a:focus-visible {
+.legal-section a:focus-visible,
+.contact-info-box a:focus-visible {
     color: var(--mennige) !important;
     outline: 1px solid var(--mennige);
     outline-offset: 2px;
@@ -125,6 +127,25 @@ nav {
 
 .quick-info-box.is-visible {
     display: block;
+}
+
+.contact-info-box {
+    display: none;
+    position: fixed;
+    top: calc(var(--content-top) + var(--safe-top));
+    right: calc(var(--gap) + var(--safe-right));
+    text-align: right;
+    z-index: 101;
+}
+
+.contact-info-box.is-visible {
+    display: block;
+}
+
+.contact-info-box a {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.15s ease;
 }
 
 .work-index {
@@ -182,6 +203,14 @@ nav {
         top: auto;
         right: auto;
     }
+
+    .contact-info-box {
+        top: auto;
+        right: auto;
+        bottom: calc(var(--content-top) + var(--safe-bottom));
+        left: calc(var(--gap) + var(--safe-left));
+        text-align: left;
+    }
 }
 
 body.index-page,
@@ -205,6 +234,7 @@ body.index-page .nav-item a {
     white-space: nowrap;
 }
 
+/* --- Impressum & Rechtliches --- */
 body.legal-page .page-container {
     height: auto;
     min-height: 100vh;
@@ -213,7 +243,6 @@ body.legal-page .page-container {
 }
 
 .legal-content {
-    /* Der erste Wert steuert den Abstand nach oben zur Navigation */
     padding: calc(var(--content-top) + 5rem + var(--safe-top))
              calc(var(--gap) + var(--safe-right))
              calc(3.75rem + var(--safe-bottom))
@@ -242,4 +271,111 @@ body.legal-page .page-container {
 .legal-section a {
     color: #000000;
     text-decoration: none;
+}
+
+/* --- Werk-Einzelseiten (Ungelistetes Portfolio) --- */
+body.work-page {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+body.work-page .page-container {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+}
+
+.work-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 4.5rem;
+    row-gap: 2rem;
+    padding: calc(var(--content-top) + 2.5rem + var(--safe-top))
+             calc(var(--gap) + var(--safe-right))
+             calc(3.75rem + var(--safe-bottom))
+             calc(var(--gap) + var(--safe-left));
+    width: 100%;
+    box-sizing: border-box;
+    align-items: start;
+}
+
+.work-text-column {
+    font-family: 'Sorts Mill Goudy', serif;
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.work-title {
+    font-family: 'Sorts Mill Goudy', serif;
+    font-size: var(--font-size);
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Typografie Fließtext (Buchsatz mit Einzug) */
+.work-description p {
+    margin: 0 !important;     /* Entzieht dem Browser jegliches Standard-Margin */
+    text-align: left;         /* Flattersatz */
+    hyphens: manual;
+    -webkit-hyphens: manual;
+}
+
+.work-description p + p {
+    text-indent: 1.5em;       /* Einzug der ersten Zeile ab dem 2. Absatz */
+}
+
+.work-media-column {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.work-media-column img,
+.work-media-column video {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+@media (max-width: 860px) {
+    .work-detail-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        column-gap: 0;
+        row-gap: 1.5rem;
+    }
+
+    .work-title {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .work-text-column {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .work-media-column {
+        grid-column: 1;
+        grid-row: 3;
+        justify-content: flex-start;
+    }
+
+    .work-media-column img,
+    .work-media-column video {
+        max-width: 100%;
+    }
 }
